@@ -1,0 +1,192 @@
+{
+ "id": "food",
+ "mode": "now",
+ "title": "Manger pendant une crise",
+ "short": "Le kit de 72 heures, repas sans cuisson",
+ "intro": "Quoi garder pour trois jours sans courant ni magasin. Cette bibliothèque ne dit pas encore quels aliments jeter après une coupure.",
+ "keywords": [
+  "manger",
+  "nourriture",
+  "repas",
+  "conserve",
+  "kit",
+  "sac",
+  "72h",
+  "72",
+  "réfrigérateur",
+  "congélateur",
+  "frigo",
+  "bébé",
+  "lait",
+  "animaux",
+  "chat",
+  "chien",
+  "courses",
+  "magasin",
+  "argent",
+  "médicaments",
+  "réchaud",
+  "cuisiner",
+  "food",
+  "eat",
+  "kit",
+  "baby",
+  "formula",
+  "pets",
+  "fridge",
+  "freezer",
+  "cooking",
+  "go bag",
+  "emergency kit"
+ ],
+ "choices": [
+  {
+   "id": "kit",
+   "label": "Préparer le kit de 72 heures",
+   "hint": "Le sac à garder prêt",
+   "read": [
+    {
+     "doc": "fr-tous-responsables",
+     "page": 7,
+     "label": "Le kit en images",
+     "note": "Quatorze choses à réunir, chacune avec un exemple.",
+     "proof": "JE CONSTITUE MON KIT D’URGENCE"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 8,
+     "label": "La liste à cocher : eau, repas, médicaments",
+     "note": "À imprimer ou à recopier.",
+     "proof": "CHECK LIST"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 9,
+     "label": "La liste à cocher : matériel, papiers, clés",
+     "note": "La suite, avec de la place pour vos ajouts.",
+     "proof": "Photocopies des papiers d’identité"
+    },
+    {
+     "doc": "fr-all-responsible-en",
+     "page": 8,
+     "label": "In English: the checklist",
+     "note": "Tick boxes for food, water and medicine.",
+     "proof": "THE 72-HOUR KIT"
+    }
+   ]
+  },
+  {
+   "id": "repas",
+   "label": "Que manger sans courant",
+   "hint": "Pas de four ni de réfrigérateur",
+   "read": [
+    {
+     "doc": "fr-tous-responsables",
+     "page": 8,
+     "label": "Des aliments qui se gardent et se mangent froids",
+     "note": "Conserves, petits pots et boissons, à choisir selon le foyer.",
+     "proof": "Préférez la nourriture non périssable"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 9,
+     "label": "Réchaud et ouvre-boîte",
+     "note": "Le petit matériel pour ouvrir et réchauffer.",
+     "proof": "Ouvre-boîte"
+    }
+   ]
+  },
+  {
+   "id": "bebe",
+   "label": "Un bébé, un animal, un traitement",
+   "hint": "Besoins particuliers",
+   "read": [
+    {
+     "doc": "fr-tous-responsables",
+     "page": 8,
+     "label": "Lait, nourriture pour animaux, médicaments",
+     "note": "La même page prévoit les trois.",
+     "proof": "Lait infantile 1er âge"
+    },
+    {
+     "doc": "fr-dicrim-clermont",
+     "page": 10,
+     "label": "Une liste plus longue",
+     "note": "Sifflet, gilets, couches, carnet de santé, papiers d’assurance.",
+     "proof": "aliments pour bébé ou régime particulier"
+    }
+   ]
+  },
+  {
+   "id": "partir",
+   "label": "Je dois partir vite",
+   "hint": "Évacuation demandée par les autorités",
+   "read": [
+    {
+     "doc": "fr-dicrim-clermont",
+     "page": 11,
+     "label": "À prendre à la dernière minute",
+     "note": "Téléphone, chargeur et médicaments personnels.",
+     "proof": "L’équipement à prendre à la dernière minute"
+    },
+    {
+     "doc": "fr-affiche-kit-72h",
+     "page": 1,
+     "label": "Vérifier le sac avec l’affiche",
+     "note": "Une seule page, pour ne rien oublier.",
+     "proof": "Il vous sera aussi très utile en cas de départ précipité"
+    }
+   ]
+  }
+ ],
+ "limits": [
+  {
+   "text": "Ne cuisinez jamais à l’intérieur avec un barbecue ou un brasero.",
+   "doc": "fr-monoxyde",
+   "proof": "ne jamais utiliser pour se chauffer ou cuisiner en intérieur"
+  },
+  {
+   "text": "Vérifiez les dates des aliments et des médicaments deux fois par an.",
+   "doc": "fr-tous-responsables",
+   "page": 6,
+   "proof": "date de péremption des médicaments"
+  }
+ ],
+ "prepare": [
+  {
+   "doc": "fr-affiche-kit-72h",
+   "page": 1,
+   "label": "L’affiche du kit",
+   "note": "À coller près du sac.",
+   "proof": "Votre kit d’urgence 72 h"
+  },
+  {
+   "doc": "fr-tous-responsables-facile",
+   "page": 11,
+   "label": "Le kit, version facile à lire",
+   "note": "Trois pages en phrases courtes, à partir de celle-ci.",
+   "proof": "Que devez-vous mettre dans votre kit d’urgence"
+  },
+  {
+   "doc": "fr-dicrim-clermont",
+   "page": 10,
+   "label": "Le plan familial de mise en sûreté",
+   "note": "Le kit de Clermont-Ferrand, rangé par besoin.",
+   "proof": "le Plan familial de mise en sûreté"
+  }
+ ],
+ "learn": [
+  {
+   "doc": "fr-tous-responsables",
+   "page": 5,
+   "label": "Pourquoi trois jours",
+   "note": "Ce que coupe une crise, et pourquoi les secours vont d’abord aux plus en danger.",
+   "proof": "chaque citoyen doit donc être en mesure de se protéger"
+  }
+ ],
+ "related": [
+  "water",
+  "power",
+  "comms"
+ ]
+}

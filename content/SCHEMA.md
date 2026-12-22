@@ -57,3 +57,13 @@ Rules
   Hesperian/MSF/USDA/extension sources; mention in `note` if a source is old (e.g. 1980s civil defense) or written for
   health workers or trained responders.
 - Favour fewer, better items: 1–4 readings per choice, 3–8 in prepare, 4–10 in learn.
+
+## French guides (`content/fr/`)
+
+`content/fr/topics/` and `content/fr/gaps.json` use the same format and replace the English ones when the French library
+is installed (`tools/fr/readme.md`). They add:
+
+- `proof`: on every reading and warning. Fewer than 15 words copied from the cited page. The app does not show it;
+  `tools/fr/check_guides_fr.py` looks for it on that page, along with every number in the text.
+- `quick`: on a choice. A number that puts the choice on the front page as a one-tap button, lowest first.
+- `goto`: on a choice, in place of `read`. The id of another guide to open.

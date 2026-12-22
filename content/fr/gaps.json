@@ -1,0 +1,67 @@
+{
+ "hurt": {
+  "missing": [
+   "Aucun manuel de premiers secours en français : ni saignement, ni brûlure, ni étouffement, ni massage cardiaque. Les pages officielles qui les expliquent sont sur des sites que nous n’avons pas encore pu copier.",
+   "Aucune liste complète des centres antipoison. Un seul numéro figure ici.",
+   "Rien sur les fractures, l’AVC, le diabète, les allergies ou l’accouchement."
+  ],
+  "disagree": []
+ },
+ "water": {
+  "missing": [
+   "Aucune source officielle en français sur la façon de rendre une eau potable : durée d’ébullition, dose de javel, filtre.",
+   "Rien sur l’eau du chauffe-eau, des puits ou des sources.",
+   "Rien sur ce que fait la mairie quand l’eau du robinet n’est plus potable."
+  ],
+  "disagree": [
+   "Réserve d’eau : le guide national demande 6 litres par personne, le document de Clermont-Ferrand 1 à 2 bouteilles. Le guide national est plus récent."
+  ]
+ },
+ "food": {
+  "missing": [
+   "Aucune source officielle en français sur la durée de conservation dans un réfrigérateur ou un congélateur arrêté, ni sur les aliments à jeter.",
+   "Rien sur les aliments touchés par l’eau d’une inondation."
+  ],
+  "disagree": [
+   "Vérifier le kit : deux fois par an selon le guide de 2025, une fois par an selon l’affiche de 2022 et la version facile à lire."
+  ]
+ },
+ "power": {
+  "missing": [
+   "Rien sur l’odeur de gaz ni sur la façon de couper le gaz et l’électricité. Les numéros du dépannage gaz et électricité manquent aussi.",
+   "Rien pour les personnes qui dépendent d’un appareil médical.",
+   "Rien sur les batteries, le solaire ou l’autonomie d’un immeuble.",
+   "La page sur le monoxyde donne en passant une consigne pour l’alarme de fumée. Nous n’avons pas de source pour la vérifier."
+  ],
+  "disagree": [
+   "La page sur le monoxyde de carbone date de novembre 2024 et le site la signale comme ancienne. Nous n’avons pas trouvé de version plus récente."
+  ]
+ },
+ "shelter": {
+  "missing": [
+   "Rien sur les gestes face à une hypothermie ou à une gelure.",
+   "Rien sur la fumée d’un feu de forêt qui dure plusieurs jours.",
+   "Rien sur la façon de savoir si une maison abîmée est sûre, ni sur un abri dehors."
+  ],
+  "disagree": []
+ },
+ "disaster": {
+  "missing": [
+   "Aucune consigne détaillée pour un incendie dans un logement ou un immeuble.",
+   "Chaque commune concernée a son document de risques. Seul celui de Clermont-Ferrand est ici.",
+   "Le site du Gouvernement refuse les copies automatiques : ses pages par danger ne sont pas ici."
+  ],
+  "disagree": [
+   "Voiture et inondation : 30 cm d’eau suffisent selon Géorisques, « quelques cm » selon le guide national. Les deux disent de ne pas la prendre.",
+   "Voiture et alerte : la règle générale est de quitter son véhicule pour un bâtiment. Pour un feu de forêt tout proche ou un séisme, les fiches disent au contraire de rester dedans, à l’écart.",
+   "Iode : l’affiche de 2022 parle de 20 km autour d’une centrale, la campagne de 2024 de 10 km. Pour tous, on n’en prend que si le préfet le demande."
+  ]
+ },
+ "comms": {
+  "missing": [
+   "Rien sur la radio amateur, les talkies-walkies ou l’orientation à la carte.",
+   "Aucune liste des fréquences de radio par département."
+  ],
+  "disagree": []
+ }
+}

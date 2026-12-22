@@ -1,0 +1,198 @@
+{
+ "id": "shelter",
+ "mode": "now",
+ "title": "Trop chaud ou trop froid",
+ "short": "Canicule, grand froid, s’abriter chez soi",
+ "intro": "Garder un logement vivable quand il fait très chaud ou très froid, et savoir quand appeler.",
+ "keywords": [
+  "canicule",
+  "chaleur",
+  "chaud",
+  "coup de chaleur",
+  "déshydratation",
+  "froid",
+  "grand froid",
+  "gel",
+  "neige",
+  "verglas",
+  "chauffage",
+  "hypothermie",
+  "abri",
+  "confinement",
+  "personne âgée",
+  "voisin",
+  "sans abri",
+  "heat",
+  "heatwave",
+  "hot",
+  "cold",
+  "freezing",
+  "shelter",
+  "elderly"
+ ],
+ "choices": [
+  {
+   "id": "chaud",
+   "label": "Il fait très chaud",
+   "hint": "Canicule, logement étouffant",
+   "read": [
+    {
+     "doc": "fr-canicule",
+     "label": "Se protéger de la chaleur",
+     "note": "Boire, se mouiller, fermer volets et fenêtres, et les signes qui doivent alerter.",
+     "proof": "fermez volets et fenêtres"
+    },
+    {
+     "doc": "fr-canicule",
+     "label": "Rafraîchir le logement",
+     "note": "Quand ouvrir, quand fermer, linge humide, ventilateur.",
+     "proof": "Ouvrez les fenêtres la nuit"
+    }
+   ]
+  },
+  {
+   "id": "froid",
+   "label": "Il fait très froid",
+   "hint": "Chauffage coupé, gel, neige",
+   "read": [
+    {
+     "doc": "fr-dicrim-clermont",
+     "page": 19,
+     "label": "Les consignes de grand froid",
+     "note": "Sorties, personnes fragiles et prudence avec les chauffages d’appoint.",
+     "proof": "Évitez les expositions prolongées au froid et au vent"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 9,
+     "label": "De quoi rester au chaud",
+     "note": "Vêtements chauds et couverture de survie, avec le reste de la liste.",
+     "proof": "Vêtements chauds"
+    },
+    {
+     "doc": "fr-monoxyde",
+     "label": "Se chauffer sans s’intoxiquer",
+     "note": "Aérer même s’il fait froid, et les appareils à ne pas utiliser dedans.",
+     "proof": "aérer votre logement au moins 10 minutes par jour"
+    }
+   ]
+  },
+  {
+   "id": "fragile",
+   "label": "Une personne âgée ou fragile est seule",
+   "hint": "Voisin, parent, personne malade",
+   "read": [
+    {
+     "doc": "fr-canicule",
+     "label": "Le registre de la mairie",
+     "note": "Qui peut être inscrit, et par qui, pour recevoir des nouvelles pendant une canicule.",
+     "proof": "inscrire sur le registre canicule"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 10,
+     "label": "S’organiser entre voisins",
+     "note": "Repérer les personnes isolées et prévoir qui passe les voir.",
+     "proof": "repérez autour de vous"
+    }
+   ]
+  },
+  {
+   "id": "dehors",
+   "label": "Quelqu’un dort dehors",
+   "hint": "Froid ou chaleur, personne sans abri",
+   "read": [
+    {
+     "doc": "fr-numeros-urgence",
+     "label": "Appeler le 115",
+     "note": "Le numéro d’urgence des personnes sans abri, gratuit et ouvert à toute heure.",
+     "proof": "Numéro d’urgence et d’accueil des personnes sans abri"
+    }
+   ]
+  },
+  {
+   "id": "enferme",
+   "label": "On me dit de rester enfermé",
+   "hint": "Alerte, fumée, nuage toxique",
+   "read": [
+    {
+     "doc": "fr-tous-responsables",
+     "page": 18,
+     "label": "Les gestes à l’abri",
+     "note": "Fenêtres, flamme, téléphone et consignes, en dessins.",
+     "proof": "Ne restez pas près des fenêtres"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 14,
+     "label": "Boucher et couper la ventilation",
+     "note": "Ce que demandent les autorités pour un accident nucléaire ou industriel.",
+     "proof": "calfeutrez les portes et fenêtres et coupez la ventilation"
+    }
+   ]
+  }
+ ],
+ "limits": [
+  {
+   "text": "Malaise pendant une forte chaleur : appelez le 15.",
+   "doc": "fr-canicule",
+   "proof": "en cas de malaise, appelez le 15"
+  },
+  {
+   "text": "Peau chaude, rouge et sèche, somnolence, agressivité inhabituelle : le corps régule mal sa température.",
+   "doc": "fr-canicule",
+   "proof": "peau chaude, rouge et sèche"
+  },
+  {
+   "text": "Un chauffage d’appoint ne doit pas tourner plus de 2 heures de suite.",
+   "doc": "fr-monoxyde",
+   "proof": "les chauffages d’appoint plus de 2 heures de suite"
+  },
+  {
+   "text": "Évitez l’alcool, le café, le thé et les sodas pendant une canicule.",
+   "doc": "fr-canicule",
+   "proof": "évitez l’alcool"
+  }
+ ],
+ "prepare": [
+  {
+   "doc": "fr-canicule",
+   "label": "Préparer le logement avant l’été",
+   "note": "Volets, courants d’air et films sur les vitres.",
+   "proof": "Gardez votre logement frais"
+  },
+  {
+   "doc": "fr-tous-responsables",
+   "page": 9,
+   "label": "Couverture de survie et vêtements chauds",
+   "note": "À ranger avec le kit.",
+   "proof": "Couverture de survie"
+  },
+  {
+   "doc": "fr-vigilance",
+   "label": "Suivre la vigilance",
+   "note": "La carte annonce la canicule et le grand froid.",
+   "proof": "La Vigilance météorologique"
+  }
+ ],
+ "learn": [
+  {
+   "doc": "fr-dicrim-clermont",
+   "page": 18,
+   "label": "Les risques du climat à Clermont-Ferrand",
+   "note": "Orage, tempête, froid, canicule, et l’inscription au registre.",
+   "proof": "Les risques climatiques"
+  },
+  {
+   "doc": "fr-numeros-urgence",
+   "label": "Canicule info service",
+   "note": "Un numéro gratuit pour des conseils pendant les fortes chaleurs, ouvert en journée.",
+   "proof": "0800 06 66 66"
+  }
+ ],
+ "related": [
+  "hurt",
+  "power",
+  "water"
+ ]
+}

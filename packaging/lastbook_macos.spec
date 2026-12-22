@@ -31,9 +31,9 @@ def clean_sysconfig():
     return folder
 
 
-datas = files('web', 'web') + files('content', 'content', 'gaps.json') + files('content/topics', 'content/topics', '*.json')
+datas = files('web', 'web') + files('web/i18n', 'web/i18n', '*.json') + files('content', 'content', 'gaps.json') + files('content/topics', 'content/topics', '*.json') + files('content/fr', 'content/fr', 'gaps.json') + files('content/fr/topics', 'content/fr/topics', '*.json')
 binaries = []
-hidden = ['server', 'retrieval', 'assistant', 'llm_local', 'engine.paths', 'engine.library', 'engine.saved_pages', 'engine.address_search', 'bridge', 'shell_macos', 'PyObjCTools.AppHelper']
+hidden = ['server', 'retrieval', 'assistant', 'llm_local', 'engine.paths', 'engine.library', 'engine.saved_pages', 'engine.address_search', 'engine.map_mode', 'engine.search_fr', 'bridge', 'shell_macos', 'PyObjCTools.AppHelper']
 # The optional local AI's runner (packaging/llm/build_llm_macos.sh), in Contents/Frameworks/llm/. The model itself never ships.
 LLM = ROOT / 'derived' / 'llm' / 'bin-mac'
 binaries += [(str(LLM / 'lastbook-llm'), 'llm')]

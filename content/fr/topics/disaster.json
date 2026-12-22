@@ -1,0 +1,433 @@
+{
+ "id": "disaster",
+ "mode": "now",
+ "title": "Inondation, feu, tempête, séisme, accident",
+ "short": "Que faire maintenant, danger par danger",
+ "intro": "Choisissez ce qui arrive. Chaque fiche officielle dit quoi faire avant, pendant et après.",
+ "keywords": [
+  "inondation",
+  "crue",
+  "eau monte",
+  "orage",
+  "tempête",
+  "vent",
+  "feu",
+  "incendie",
+  "forêt",
+  "fumée",
+  "séisme",
+  "tremblement de terre",
+  "secousse",
+  "avalanche",
+  "neige",
+  "barrage",
+  "éboulement",
+  "glissement",
+  "effondrement",
+  "nucléaire",
+  "iode",
+  "chimique",
+  "usine",
+  "gaz toxique",
+  "nuage",
+  "camion",
+  "attentat",
+  "attaque",
+  "fusillade",
+  "explosion",
+  "évacuer",
+  "évacuation",
+  "confinement",
+  "volcan",
+  "tsunami",
+  "clermont",
+  "puy-de-dôme",
+  "flood",
+  "fire",
+  "wildfire",
+  "storm",
+  "earthquake",
+  "nuclear",
+  "chemical",
+  "attack",
+  "evacuate",
+  "avalanche",
+  "dam"
+ ],
+ "choices": [
+  {
+   "id": "inondation",
+   "label": "L’eau monte",
+   "hint": "Crue, orage violent, rue inondée",
+   "read": [
+    {
+     "doc": "fr-affiche-inondation",
+     "page": 1,
+     "label": "Affiche : inondation",
+     "note": "Avant, quand l’eau monte et pendant : réseaux à couper, étage, voiture, école.",
+     "proof": "30 cm d’eau suffisent à emporter une voiture"
+    },
+    {
+     "doc": "fr-dicrim-clermont",
+     "page": 13,
+     "label": "Après l’eau : rentrer et nettoyer",
+     "note": "Fils tombés, aération, désinfection, vérification du gaz et de l’électricité, assurance.",
+     "proof": "Faites vérifier les installations (eau, gaz, électricité) avant leur rétablissement"
+    },
+    {
+     "doc": "fr-dicrim-clermont",
+     "page": 12,
+     "label": "À Clermont-Ferrand, l’eau monte très vite",
+     "note": "Les cours d’eau concernés, la carte, et la vitesse possible de la montée.",
+     "proof": "plus d’un mètre en une demi-heure"
+    }
+   ],
+   "quick": 4
+  },
+  {
+   "id": "feu",
+   "label": "Un feu de forêt approche",
+   "hint": "Fumée, flammes dans la végétation",
+   "read": [
+    {
+     "doc": "fr-feu-foret-gestes",
+     "label": "Témoin d’un feu : quoi faire",
+     "note": "Alerter, se mettre à l’abri, boucher les aérations. Dit aussi quoi faire si l’on est déjà en voiture.",
+     "proof": "Si vous êtes témoin d’un départ de feu"
+    },
+    {
+     "doc": "fr-affiche-feu-foret",
+     "page": 1,
+     "label": "Affiche : feu de forêt",
+     "note": "Une page avec des dessins : volets, linges mouillés, portail, tuyau d’arrosage.",
+     "proof": "OCCULTEZ LES AÉRATIONS et les bas de porte"
+    }
+   ],
+   "quick": 6
+  },
+  {
+   "id": "tempete",
+   "label": "Tempête ou orage",
+   "hint": "Vent violent, foudre, arbres qui tombent",
+   "read": [
+    {
+     "doc": "fr-tempete",
+     "label": "Tempête : avant, pendant, après",
+     "note": "La pièce la plus sûre, les objets à rentrer, et les fils électriques à ne pas toucher ensuite.",
+     "proof": "Restez dans une pièce sûre, au centre de la maison"
+    },
+    {
+     "doc": "fr-dicrim-clermont",
+     "page": 19,
+     "label": "Orage, tempête, froid et chaleur",
+     "note": "Une page de consignes courtes, danger par danger.",
+     "proof": "Ne vous abritez pas sous les arbres"
+    }
+   ]
+  },
+  {
+   "id": "seisme",
+   "label": "La terre tremble",
+   "hint": "Pendant les secousses, puis après",
+   "read": [
+    {
+     "doc": "fr-affiche-seisme",
+     "page": 1,
+     "label": "Affiche : séisme",
+     "note": "Où s’abriter dedans, dehors ou en voiture, puis comment sortir après les secousses.",
+     "proof": "ABRITEZ-VOUS PRÈS D’UN MUR"
+    },
+    {
+     "doc": "fr-dicrim-clermont",
+     "page": 17,
+     "label": "Dedans, dehors, en voiture, après",
+     "note": "Des consignes un peu plus détaillées, avec les réseaux à couper.",
+     "proof": "Ne pas retourner dans les bâtiments sans l’accord des autorités"
+    }
+   ]
+  },
+  {
+   "id": "industriel",
+   "label": "Accident d’usine ou de camion, nuage toxique",
+   "hint": "Odeur, explosion, plaque orange, sirène",
+   "read": [
+    {
+     "doc": "fr-affiche-industriel",
+     "page": 1,
+     "label": "Affiche : accident industriel",
+     "note": "S’enfermer, boucher les ouvertures, couper la ventilation, éviter toute flamme.",
+     "proof": "METTEZ-VOUS À L’ABRI dans un bâtiment en dur"
+    },
+    {
+     "doc": "fr-dicrim-clermont",
+     "page": 23,
+     "label": "Accident d’un camion de matières dangereuses",
+     "note": "Relever le code de la plaque orange, prévenir, s’éloigner. Que faire des blessés.",
+     "proof": "Relever le code de danger situé sur les plaques orange"
+    },
+    {
+     "doc": "fr-vigipirate-2026",
+     "page": 43,
+     "label": "Exposé à un gaz toxique",
+     "note": "Une page d’images : protéger nez et bouche, sortir de la zone, retirer la première couche de vêtements.",
+     "proof": "QUE FAIRE EN CAS D’EXPOSITION À UN GAZ TOXIQUE"
+    }
+   ]
+  },
+  {
+   "id": "nucleaire",
+   "label": "Accident nucléaire",
+   "hint": "Alerte près d’une centrale, question sur l’iode",
+   "read": [
+    {
+     "doc": "fr-affiche-nucleaire",
+     "page": 1,
+     "label": "Affiche : accident nucléaire",
+     "note": "S’abriter, fermer, couper la ventilation, ne rien toucher dehors, attendre la consigne pour l’iode.",
+     "proof": "PRENEZ DE L’IODE"
+    },
+    {
+     "doc": "fr-iode",
+     "label": "Comprimés d’iode : qui et quand",
+     "note": "Qui en a besoin en premier, qui en reçoit, et contre quoi ils ne protègent pas.",
+     "proof": "lorsque la consigne est donnée par le préfet"
+    }
+   ]
+  },
+  {
+   "id": "attaque",
+   "label": "Attaque ou explosion",
+   "hint": "Coups de feu, arme, bombe",
+   "read": [
+    {
+     "doc": "fr-tous-responsables",
+     "page": 15,
+     "label": "Les quatre réflexes en bref",
+     "note": "S’échapper, se cacher, alerter, résister en dernier.",
+     "proof": "Réagir en cas d’attaque"
+    },
+    {
+     "doc": "fr-vigipirate-2026",
+     "page": 38,
+     "label": "S’échapper d’abord",
+     "note": "Quand partir, par où, et comment aider les autres à partir.",
+     "proof": "S’échapper"
+    },
+    {
+     "doc": "fr-vigipirate-2026",
+     "page": 39,
+     "label": "Se cacher, alerter, résister",
+     "note": "Le détail de chaque geste, dans l’ordre, avec ce qu’il faut dire aux secours.",
+     "proof": "attendez l’intervention des forces de sécurité"
+    },
+    {
+     "doc": "fr-vigipirate-2026",
+     "page": 41,
+     "label": "Couteau, explosion, train",
+     "note": "Les cas particuliers, et comment se tenir à l’arrivée des forces de l’ordre.",
+     "proof": "les mains ouvertes et apparentes"
+    }
+   ]
+  },
+  {
+   "id": "montagne",
+   "label": "Avalanche, éboulement, barrage",
+   "hint": "En montagne ou en fond de vallée",
+   "read": [
+    {
+     "doc": "fr-avalanche",
+     "label": "Avalanche : avant, pendant, après",
+     "note": "S’échapper sur le côté, rester en surface, puis alerter et chercher.",
+     "proof": "Tentez de vous échapper latéralement"
+    },
+    {
+     "doc": "fr-dicrim-clermont",
+     "page": 15,
+     "label": "Éboulement ou effondrement",
+     "note": "Fuir de côté, évacuer sans ascenseur, prévenir.",
+     "proof": "fuyez latéralement et ne revenez pas sur vos pas"
+    },
+    {
+     "doc": "fr-barrage",
+     "label": "Rupture de barrage",
+     "note": "Quitter l’aval, gagner les hauteurs, écouter les consignes.",
+     "proof": "Quittez le secteur aval du barrage"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 17,
+     "label": "Le son de la sirène d’un barrage",
+     "note": "Une corne de brume, en cycles de 2 minutes, différente de la sirène habituelle.",
+     "proof": "signal spécifique aux ouvrages hydrauliques"
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "label": "Je ne sais pas ce qui se passe",
+   "hint": "La sirène sonne, l’information manque",
+   "read": [
+    {
+     "doc": "fr-dicrim-clermont",
+     "page": 9,
+     "label": "Les six consignes de base",
+     "note": "Valables quand le signal ne dit pas la nature du danger.",
+     "proof": "le signal ne renseigne pas forcément sur la nature du danger"
+    },
+    {
+     "doc": "fr-all-responsible-en",
+     "page": 13,
+     "label": "In English: each natural risk in a few lines",
+     "note": "Floods, forest fires, ground movements, earthquakes and storms on one page.",
+     "proof": "BE READY TO FACE THE RISKS"
+    }
+   ]
+  }
+ ],
+ "limits": [
+  {
+   "text": "Inondation : ne prenez pas la voiture et ne descendez ni à la cave ni au parking.",
+   "doc": "fr-affiche-inondation",
+   "page": 1,
+   "proof": "NE DESCENDEZ PAS dans les sous-sols"
+  },
+  {
+   "text": "Feu de forêt : ne traversez jamais un front de flammes ou de fumée.",
+   "doc": "fr-feu-foret-gestes",
+   "proof": "n’essayez jamais de traverser un front de flamme ou de fumée"
+  },
+  {
+   "text": "Gaz toxique : si vous vous sentez mal, ne vous asseyez pas, ne vous allongez pas.",
+   "doc": "fr-vigipirate-2026",
+   "page": 43,
+   "proof": "Vous pourriez ne plus vous relever"
+  },
+  {
+   "text": "Iode : seulement quand le préfet le demande, et sauf contre-indication médicale.",
+   "doc": "fr-affiche-nucleaire",
+   "page": 1,
+   "proof": "instruction du préfet, et sauf contreindication médicale"
+  },
+  {
+   "text": "Ne touchez jamais une ligne électrique tombée : signalez-la.",
+   "doc": "fr-tempete",
+   "proof": "signalez immédiatement les lignes électriques endommagées ou tombées à terre"
+  },
+  {
+   "text": "Ne déplacez pas un blessé grave, sauf danger immédiat.",
+   "doc": "fr-tempete",
+   "proof": "N’essayez pas de déplacer les personnes sérieusement blessées"
+  },
+  {
+   "text": "Après un séisme, ne rentrez pas dans un bâtiment sans l’accord des autorités.",
+   "doc": "fr-dicrim-clermont",
+   "page": 17,
+   "proof": "Ne pas retourner dans les bâtiments sans l’accord des autorités"
+  },
+  {
+   "text": "Accident industriel : ni cigarette, ni flamme, ni étincelle.",
+   "doc": "fr-tous-responsables",
+   "page": 14,
+   "proof": "ne fumez pas"
+  },
+  {
+   "text": "Après une explosion, éloignez-vous et ne touchez à rien : une deuxième est possible.",
+   "doc": "fr-vigipirate-2026",
+   "page": 41,
+   "proof": "une deuxième explosion"
+  }
+ ],
+ "prepare": [
+  {
+   "doc": "fr-affiche-kit-72h",
+   "page": 1,
+   "label": "Préparer le kit 72 heures",
+   "note": "L’affiche du kit, à garder avec le sac.",
+   "proof": "Placez le sac dans un endroit facile d’accès"
+  },
+  {
+   "doc": "fr-dicrim-clermont",
+   "page": 5,
+   "label": "Les risques à Clermont-Ferrand",
+   "note": "Les quatre risques majeurs de la ville, et les autres. Une autre commune peut avoir son propre document.",
+   "proof": "Quels risques majeurs à Clermont-Ferrand"
+  },
+  {
+   "doc": "fr-tous-responsables",
+   "page": 14,
+   "label": "Faire son plan individuel de mise en sûreté",
+   "note": "Ce qu’est le PIMS et à quoi il sert.",
+   "proof": "Préparez votre Plan individuel de mise en sûreté"
+  },
+  {
+   "doc": "fr-feu-foret-gestes",
+   "label": "Débroussailler avant l’été",
+   "note": "Ce qu’il faut couper, ranger et éviter pour ne pas nourrir un feu.",
+   "proof": "de débroussailler votre terrain"
+  },
+  {
+   "doc": "fr-affiche-seisme",
+   "page": 1,
+   "label": "Fixer les meubles lourds",
+   "note": "Les préparatifs avant un séisme, en haut de l’affiche.",
+   "proof": "FIXEZ les appareils et meubles lourds"
+  }
+ ],
+ "learn": [
+  {
+   "doc": "fr-inondation",
+   "label": "Comprendre les inondations",
+   "note": "Crue lente, crue éclair, ruissellement, nappe.",
+   "proof": "Crue lente et crue éclair"
+  },
+  {
+   "doc": "fr-seisme",
+   "label": "Comprendre les séismes",
+   "note": "D’où viennent les secousses et où elles sont possibles en France.",
+   "proof": "séisme"
+  },
+  {
+   "doc": "fr-feu-foret",
+   "label": "La météo des forêts",
+   "note": "Les niveaux de danger et les règles de débroussaillement.",
+   "proof": "débroussaillement"
+  },
+  {
+   "doc": "fr-mouvement-terrain",
+   "label": "Terrain, cavités et argiles",
+   "note": "Glissements, chutes de blocs, sols qui gonflent.",
+   "proof": "il ne faut pas se rendre dans une cavité souterraine"
+  },
+  {
+   "doc": "fr-matieres-dangereuses",
+   "label": "Les camions de matières dangereuses",
+   "note": "Les effets possibles et les règles de transport.",
+   "proof": "marchandises dangereuses"
+  },
+  {
+   "doc": "fr-radon",
+   "label": "Le radon dans la maison",
+   "note": "Un gaz du sol, présent surtout sur certaines roches. Comment le mesurer.",
+   "proof": "Gaz radioactif naturel"
+  },
+  {
+   "doc": "fr-vigipirate-2026",
+   "page": 42,
+   "label": "Attaque avec un produit toxique",
+   "note": "Le texte complet qui accompagne la page d’images.",
+   "proof": "Que faire en cas d’attaque avec un produit toxique"
+  },
+  {
+   "doc": "fr-vigipirate-2026-en",
+   "page": 41,
+   "label": "In English: knife, explosion, train",
+   "note": "The special cases of an attack, in English.",
+   "proof": "administer first aid if you have been trained"
+  }
+ ],
+ "related": [
+  "comms",
+  "shelter",
+  "power"
+ ]
+}

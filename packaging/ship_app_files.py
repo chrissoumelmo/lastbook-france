@@ -62,10 +62,17 @@ def main():
         if p.is_file() and p.name not in EDITS['never_ship'] and p.name != '.DS_Store':
             shutil.copyfile(p, out / 'web' / p.name)
             written.append(out / 'web' / p.name)
-    for rel in ['gaps.json'] + [f'topics/{p.name}' for p in sorted((ROOT / 'content' / 'topics').glob('*.json'))]:
+    (out / 'web' / 'i18n').mkdir(exist_ok=True)
+    for p in sorted((ROOT / 'web' / 'i18n').glob('*.json')):    # the words on every screen: without them the app shows its keys
+        shutil.copyfile(p, out / 'web' / 'i18n' / p.name)
+        written.append(out / 'web' / 'i18n' / p.name)
+    guides = [p.relative_to(ROOT / 'content').as_posix() for folder in ('', 'fr/')    # content/fr: the guides a French map shows
+              for p in [ROOT / 'content' / folder / 'gaps.json', *sorted((ROOT / 'content' / folder / 'topics').glob('*.json'))]]
+    for rel in guides:
         data = clean(json.loads((ROOT / 'content' / rel).read_text(encoding='utf-8')))
-        if rel == 'gaps.json':
+        if rel.endswith('gaps.json'):
             data.pop('_about', None)
+        (out / 'content' / rel).parent.mkdir(parents=True, exist_ok=True)
         (out / 'content' / rel).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
         written.append(out / 'content' / rel)
     bad = [str(EDITS['text'].keys() - used)] if EDITS['text'].keys() - used else []    # an edit that matched nothing: the guide changed, so look again

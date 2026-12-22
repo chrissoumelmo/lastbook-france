@@ -1,0 +1,176 @@
+{
+ "id": "power",
+ "mode": "now",
+ "title": "Plus de courant",
+ "short": "Coupure, lumière, chauffage, monoxyde de carbone",
+ "intro": "Ce qui s’arrête avec le courant, comment tenir trois jours, et le danger des appareils utilisés à l’intérieur.",
+ "keywords": [
+  "coupure",
+  "courant",
+  "électricité",
+  "panne",
+  "noir",
+  "lumière",
+  "lampe",
+  "bougie",
+  "batterie",
+  "chauffage",
+  "groupe électrogène",
+  "poêle",
+  "brasero",
+  "barbecue",
+  "monoxyde",
+  "carbone",
+  "mal de tête",
+  "intoxication",
+  "détecteur",
+  "power",
+  "outage",
+  "blackout",
+  "electricity",
+  "generator",
+  "heater",
+  "carbon monoxide",
+  "candle"
+ ],
+ "choices": [
+  {
+   "id": "coupure",
+   "label": "Le courant vient de couper",
+   "hint": "Maison ou quartier dans le noir",
+   "read": [
+    {
+     "doc": "fr-tous-responsables",
+     "page": 5,
+     "label": "Ce qui peut s’arrêter",
+     "note": "Chauffage, réfrigérateur, réseaux, paiements, carburant : la page aide à prévoir la suite.",
+     "proof": "Panne de chauffage et d’électricité prolongée"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 9,
+     "label": "De quoi s’éclairer et rester au chaud",
+     "note": "La liste du matériel : lampe, piles, batterie externe, vêtements chauds.",
+     "proof": "DE QUOI RESTER AU CHAUD ET S’ÉCLAIRER"
+    }
+   ],
+   "quick": 3
+  },
+  {
+   "id": "monoxyde",
+   "label": "Mal de tête, nausée, fatigue près d’un chauffage",
+   "hint": "Peut toucher plusieurs personnes à la fois",
+   "read": [
+    {
+     "doc": "fr-monoxyde",
+     "label": "Monoxyde de carbone : agir vite",
+     "note": "Les signes, puis quoi faire dans l’ordre et qui appeler. Le site signale que l’article date.",
+     "proof": "Les symptômes (maux de tête, fatigue, nausées)"
+    }
+   ],
+   "quick": 5
+  },
+  {
+   "id": "groupe",
+   "label": "Je veux utiliser un groupe électrogène, un poêle ou un réchaud",
+   "hint": "Appareil à essence, gaz, pétrole, bois ou charbon",
+   "read": [
+    {
+     "doc": "fr-monoxyde",
+     "label": "Où le placer et combien de temps",
+     "note": "L’emplacement du groupe électrogène, la durée d’un chauffage d’appoint, ce qui ne doit jamais servir dedans.",
+     "proof": "placer impérativement les groupes électrogènes à l’extérieur des bâtiments"
+    }
+   ]
+  },
+  {
+   "id": "froid",
+   "label": "Il fait froid dans le logement",
+   "hint": "Plus de chauffage",
+   "goto": "shelter"
+  },
+  {
+   "id": "manger",
+   "label": "Le réfrigérateur est arrêté",
+   "hint": "Manger et boire sans courant",
+   "goto": "food"
+  },
+  {
+   "id": "reseau",
+   "label": "Le téléphone ne marche plus",
+   "hint": "Alerter et s’informer",
+   "goto": "comms"
+  }
+ ],
+ "limits": [
+  {
+   "text": "Malaise près d’un appareil allumé : aérez, arrêtez-le, sortez, puis appelez le 15, le 18 ou le 112.",
+   "doc": "fr-monoxyde",
+   "proof": "évacuer les lieux sans attendre"
+  },
+  {
+   "text": "Un groupe électrogène reste toujours dehors.",
+   "doc": "fr-monoxyde",
+   "proof": "les groupes électrogènes à l’extérieur des bâtiments"
+  },
+  {
+   "text": "Jamais de brasero, de barbecue ni de cuisinière pour chauffer l’intérieur.",
+   "doc": "fr-monoxyde",
+   "proof": "ne jamais utiliser pour se chauffer ou cuisiner en intérieur"
+  },
+  {
+   "text": "L’alarme de monoxyde sonne : ouvrez les fenêtres et sortez.",
+   "doc": "fr-monoxyde",
+   "proof": "ouvrir les fenêtres et sortir du logement"
+  },
+  {
+   "text": "Ne bouchez pas les entrées d’air du logement.",
+   "doc": "fr-dicrim-clermont",
+   "page": 19,
+   "proof": "Ne bouchez pas les entrées d’air de votre logement"
+  }
+ ],
+ "prepare": [
+  {
+   "doc": "fr-tous-responsables",
+   "page": 9,
+   "label": "Le matériel à garder prêt",
+   "note": "Lampe, piles, batterie externe, radio, réchaud.",
+   "proof": "Batterie externe"
+  },
+  {
+   "doc": "fr-monoxyde",
+   "label": "Entretenir et choisir un détecteur",
+   "note": "L’entretien annuel, et la norme à chercher sur l’emballage.",
+   "proof": "NF EN 50291"
+  },
+  {
+   "doc": "fr-tous-responsables",
+   "page": 7,
+   "label": "De l’argent liquide",
+   "note": "Il fait partie du kit, car les distributeurs peuvent s’arrêter.",
+   "proof": "les distributeurs pouvant ne pas fonctionner"
+  }
+ ],
+ "learn": [
+  {
+   "doc": "fr-tous-responsables-facile",
+   "page": 7,
+   "label": "Les effets d’une crise, version facile à lire",
+   "note": "Chauffage, nourriture, routes, courses, réseaux, en phrases courtes.",
+   "proof": "Les effets des crises sur notre vie de tous les jours"
+  },
+  {
+   "doc": "fr-all-responsible-en",
+   "page": 8,
+   "label": "In English: the 72-hour checklist",
+   "note": "Food, water and medicine to keep ready, on one page.",
+   "proof": "THE 72-HOUR KIT"
+  }
+ ],
+ "related": [
+  "shelter",
+  "food",
+  "comms"
+ ]
+}
