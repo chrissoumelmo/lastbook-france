@@ -134,7 +134,8 @@ def hybrid(q, k=8, kind='any', doc=None):
     sem = INDEX.semantic(q, 80, allowed) if INDEX else []
     sem_l = [(s['doc_id'], s['page'] if cat['by_id'][s['doc_id']]['kind'] == 'pdf' else None, s['t'], s['text'], s['sem']) for s in sem]
     key = lambda d, p, t: (d, p, None if t is None else int(t // 45))
-    qwords = [w for w in re.findall(r'[a-z0-9-]{3,}', q.lower()) if w not in S.STOP]
+    fold = S.search_fr.fold if S.french() else str.lower
+    qwords = [w for w in re.findall(r'[a-z0-9-]{3,}', fold(q)) if w not in S.STOP and w not in (S.search_fr.STOP if S.french() else ())]
     models = [w for w in re.findall(r'[a-z0-9-]+', q.lower()) if re.search(r'\d', w) and re.search(r'[a-z]', w) and len(w) >= 3]
     lists = [('keyword', [key(*x[:3]) for x in kw]), ('meaning', [key(*x[:3]) for x in sem_l])]
     fused = retrieval.rrf(lists)
@@ -153,7 +154,7 @@ def hybrid(q, k=8, kind='any', doc=None):
         score = e['score'] * (0.75 + 0.25 * weight)
         if S.CLINICAL.search(r['title'] + ' ' + r.get('collection', '')) and not S.CLINICAL.search(q):
             score *= 0.55  # surgery/clinician texts after general guidance unless asked for
-        title = (r['title'] + ' ' + str(r.get('model') or '')).lower()
+        title = fold(r['title'] + ' ' + str(r.get('model') or ''))
         if models and any(m in title for m in models):
             score *= 3  # exact equipment model named in the question
         elif sum(1 for w in qwords if w in title) >= max(2, len(qwords) // 2):
@@ -392,6 +393,11 @@ GROUPED = re.compile(r'\[\s*[SM]\d+(?:\s*[,;]\s*[SM]\d+)+\s*\]')   # how Gemma o
 # The local model has no image input, so it is not told about view_page.
 SYSTEM_TEXT_ONLY = SYSTEM.replace(', view_page when a diagram or table matters', '').replace(
     'scanned pages without text (unless you view the page image)', 'pictures, diagrams or scanned pages without text')
+# Added when the installed map is for France. A model trained mostly on US text otherwise says 911.
+FRANCE = """
+
+The person is in France, and much of this library is in French. Answer in the language of the question, whatever the language of the source.
+Never tell them to call 911 or another country's number. Give an emergency number only as a source in this library gives it, with its key."""
 ROUND_TOKENS = 1800
 
 
@@ -489,7 +495,8 @@ def chat(messages, about, emit, cancelled):
     """Run one assistant turn. emit(event: dict) streams to the browser; cancelled() -> True stops early."""
     t0 = time.time()
     sess = Session()
-    msgs = [{'role': 'system', 'content': SYSTEM}]
+    system, text_only = (SYSTEM + FRANCE, SYSTEM_TEXT_ONLY + FRANCE) if S.french() else (SYSTEM, SYSTEM_TEXT_ONLY)
+    msgs = [{'role': 'system', 'content': system}]
     ctx = context_for(about, sess)
     if ctx:
         msgs.append({'role': 'system', 'content': ctx})
@@ -525,7 +532,7 @@ def chat(messages, about, emit, cancelled):
     local = local_on()
     tools = [t for t in TOOLS if t['function']['name'] != 'view_page'] if local else TOOLS   # the local model reads text only
     if local:
-        msgs[0] = {'role': 'system', 'content': SYSTEM_TEXT_ONLY}
+        msgs[0] = {'role': 'system', 'content': text_only}
         set_state('starting')
         shown = [None]
 

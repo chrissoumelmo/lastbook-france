@@ -21,6 +21,8 @@ try:
 except ImportError:BeautifulSoup=None
 PDFTOTEXT=shutil.which('pdftotext')
 if os.environ.get('SURVIVAL_PDF_ENGINE')=='pdfium':PDFTOTEXT=None
+# 'reading': text column by column, for leaflets set in columns (the French library). '-layout' keeps a manual's tables lined up, but runs side-by-side columns together.
+LAYOUT=[] if os.environ.get('SURVIVAL_PDF_ENGINE')=='reading' else ['-layout']
 MAX_PARSED_PAGE=8*1024**2  # parsing a page to rewrite its links takes about 100 times its size in memory and seconds of time; a larger one is served as it is
 PDF_LOCK=threading.Lock()  # PDFium is not thread-safe
 CLIENT_GONE=(BrokenPipeError,ConnectionResetError,ConnectionAbortedError,TimeoutError)
@@ -153,10 +155,11 @@ def extract(r):
  try:
   if kind=='pdf':
    if PDFTOTEXT:
-    result=subprocess.run([PDFTOTEXT,'-layout','-enc','UTF-8',str(path),'-'],capture_output=True,timeout=120)
+    result=subprocess.run([PDFTOTEXT,*LAYOUT,'-enc','UTF-8',str(path),'-'],capture_output=True,timeout=120)
     if result.returncode:raise ValueError(result.stderr.decode(errors='replace')[-500:])
     text=result.stdout.decode('utf-8',errors='replace');pages=text.split('\f')
     if pages and not pages[-1].strip():pages.pop()
+    pages=[re.sub(r'[\x00-\x08\x0b\x0e-\x1f]','',p) for p in pages]  # some PDFs hold control characters, shown as boxes
    else:
     import pypdfium2
     with PDF_LOCK:

@@ -104,7 +104,7 @@ def visible(value, markup=False):
     if re.match(r'^\((?:min-|max-|pointer:|hover:)', s): return False
     if re.match(r'^(?:Arrow|Key|AbortError|Enter$|Escape$|Content-|Range$|Polygon$)', s): return False
     if not markup and value == value.strip() and re.fullmatch(r'[a-z][a-zA-Z0-9_.=,-]*', s): return False  # machine values; display-only lowercase words use explicit t keys
-    if s.startswith('a an and are can do does '): return False  # topic search stop words, not display text
+    if s.startswith(('a an and are can do does ', 'au aux avec ce ces ')): return False  # topic search stop words, not display text
     if any(x in s for x in ('gl_Position', 'gl_FragColor', 'uniform ', 'varying ', 'precision mediump', 'void main', 'transparent!important')): return False
     if re.search(r'px(?:\s|$)', s) and re.match(r'^[-§\d.]', s): return False
     if re.match(r'^(?:application|text|video)/', s): return False

@@ -216,3 +216,39 @@ publisher IDs for deduplication, and a terrain/edition priority rule. The combin
 set replaces the active set; it does not offer independent department toggles.
 Browser appearance, screenshots and a full private-terms publication scan remain
 for the launcher/reviewer. No publication or network call from the app was added.
+
+## French library and guides
+
+The map is one half of a France install. The other half is a small library of official French documents and the
+French guides in `content/fr/`, which cite it page by page.
+
+Build the library (needs `beautifulsoup4` and `pdftotext`; about 60 MB):
+
+```sh
+python3 tools/fr/build_library_fr.py --out /path/to/LastbookData --cache /path/to/downloads
+```
+
+This writes `library-data/` inside the data folder, beside the map. `--offline` rebuilds from the cache. Use a new
+output folder after changing how text is extracted, because the indexer reuses text it has already read.
+`library_sources.json` lists the 28 documents with their publisher, date and reuse terms. A document may have
+`expect`: words that must be in the saved page, so a site redesign that drops a safety instruction stops the build.
+
+Check the guides against that library after any change to either:
+
+```sh
+python3 tools/fr/check_guides_fr.py --data /path/to/LastbookData
+python3 tools/validate_topics.py --data /path/to/LastbookData content/fr/topics/*.json
+```
+
+The first command checks that each card and warning cites a page that holds its `proof` words and every number in its
+text. It cannot judge whether a paraphrase is fair: read the page.
+
+The app shows the French guides when the French library is installed. A French map beside the English library keeps the
+English guides, because the French ones would point at documents that are not there.
+
+Before sharing a built library: most documents are under Licence Ouverte 2.0, which asks for the source and date. The
+Clermont-Ferrand document (`fr-dicrim-clermont`) states no open licence, and its cadastral plans say "Reproduction
+interdite". Ask the city first, or leave it out along with the cards that cite it.
+
+Known gaps, also listed in the app: no French first-aid manual, no guide to making water safe, and no rule for food
+after a power cut. `content/fr/gaps.json` has the details.

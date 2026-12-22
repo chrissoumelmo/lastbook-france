@@ -1,0 +1,288 @@
+{
+ "id": "comms",
+ "mode": "now",
+ "title": "Alerter et être alerté",
+ "short": "Numéros d’urgence, sirènes, FR-Alert, radio",
+ "intro": "Qui appeler, que faire quand la sirène sonne, et comment rester informé si le téléphone ou Internet tombe.",
+ "keywords": [
+  "numéro",
+  "numéros",
+  "urgence",
+  "appeler",
+  "téléphone",
+  "réseau",
+  "internet",
+  "panne",
+  "112",
+  "15",
+  "17",
+  "18",
+  "114",
+  "115",
+  "119",
+  "196",
+  "3114",
+  "3117",
+  "samu",
+  "pompiers",
+  "police",
+  "gendarmerie",
+  "sirène",
+  "alerte",
+  "fr-alert",
+  "notification",
+  "radio",
+  "rumeur",
+  "fausse information",
+  "famille",
+  "proches",
+  "école",
+  "enfants",
+  "emergency",
+  "call",
+  "phone",
+  "number",
+  "siren",
+  "alert",
+  "ambulance",
+  "fire brigade",
+  "police",
+  "radio",
+  "911"
+ ],
+ "choices": [
+  {
+   "id": "appeler",
+   "label": "Je dois appeler les secours",
+   "hint": "Accident, malaise, incendie, agression",
+   "read": [
+    {
+     "doc": "fr-numeros-urgence",
+     "label": "Quel numéro pour quelle urgence",
+     "note": "Le 15 pour une urgence médicale, le 18 pour les pompiers, le 17 pour la police, ou le 112 pour tous. Appels gratuits, à toute heure.",
+     "proof": "vous pouvez aussi composer le 112"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 19,
+     "label": "La liste sur une page",
+     "note": "Les numéros 15, 17, 18, 112, 114 et 196, avec une phrase pour chacun. À recopier près du téléphone.",
+     "proof": "CONNAÎTRE LES NUMÉROS D’URGENCE"
+    },
+    {
+     "doc": "fr-all-responsible-en",
+     "page": 19,
+     "label": "In English: which number to call",
+     "note": "The same page in English: 15, 17, 18, 112, 114 and 196, and what each one is for.",
+     "proof": "LEARN AND REMEMBER EMERGENCY NUMBERS"
+    }
+   ],
+   "quick": 1
+  },
+  {
+   "id": "silence",
+   "label": "Je ne peux pas parler ou pas entendre",
+   "hint": "Surdité, agresseur dans la pièce, voix perdue",
+   "read": [
+    {
+     "doc": "fr-numeros-urgence",
+     "label": "Le 114, par SMS, tchat ou visio",
+     "note": "Comment joindre le 114 en silence, et les trois choses à lui donner : votre nom, votre adresse précise, le motif.",
+     "proof": "envoyer un SMS gratuitement au 114"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 19,
+     "label": "À quoi sert le 114",
+     "note": "Pour les personnes sourdes et malentendantes, ou pour alerter en restant silencieux.",
+     "proof": "ou si vous devez alerter les secours tout en restant silencieux"
+    }
+   ]
+  },
+  {
+   "id": "sirene",
+   "label": "La sirène sonne",
+   "hint": "Son qui monte et descend, plusieurs fois",
+   "read": [
+    {
+     "doc": "fr-tous-responsables",
+     "page": 18,
+     "label": "Les sept gestes pendant une alerte",
+     "note": "Véhicule, fenêtres, flamme, abri, téléphone, consignes, école : ce qu’il faut faire et éviter.",
+     "proof": "Ne sortez pas dehors et ne quittez pas votre abri"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 17,
+     "label": "Reconnaître le signal et sa fin",
+     "note": "Trois séquences de 1 minute et 41 secondes, puis un son continu de 30 secondes pour la fin. Essai le 1er mercredi du mois.",
+     "proof": "La fin de l’alerte est annoncée par un signal continu"
+    },
+    {
+     "doc": "fr-all-responsible-en",
+     "page": 18,
+     "label": "In English: what to do in an alert",
+     "note": "Seven short instructions with pictures: vehicle, windows, fire, shelter, phone, instructions, schools.",
+     "proof": "Do not go outside and do not leave your shelter"
+    },
+    {
+     "doc": "fr-tous-responsables-facile",
+     "page": 9,
+     "label": "Version facile à lire",
+     "note": "Les sirènes et FR-Alert expliquées en phrases courtes.",
+     "proof": "Comment reconnaitre les alertes"
+    }
+   ],
+   "quick": 2
+  },
+  {
+   "id": "fralert",
+   "label": "J’ai reçu une alerte sur mon téléphone",
+   "hint": "Message FR-Alert avec un son fort",
+   "read": [
+    {
+     "doc": "fr-tous-responsables",
+     "page": 17,
+     "label": "Ce qu’est FR-Alert",
+     "note": "Une notification avec un signal sonore dans la zone d’un danger. Elle dit ce qui se passe et quoi faire.",
+     "proof": "vous pouvez recevoir une notification automatique"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 18,
+     "label": "Puis les gestes d’une alerte",
+     "note": "Les consignes générales, en dessins.",
+     "proof": "EN CAS D’ALERTE, DE MANIÈRE GÉNÉRALE"
+    }
+   ]
+  },
+  {
+   "id": "reseau",
+   "label": "Plus de téléphone ni d’Internet",
+   "hint": "Réseau en panne ou saturé",
+   "read": [
+    {
+     "doc": "fr-tous-responsables",
+     "page": 10,
+     "label": "Rester en lien avec ses proches",
+     "note": "Pourquoi choisir les messages plutôt que les appels, et prévoir que le réseau peut tomber.",
+     "proof": "en privilégiant les messages pour ne pas saturer les réseaux"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 16,
+     "label": "Où trouver l’information officielle",
+     "note": "Radio, télévision et canaux officiels, avec quatre questions pour repérer une fausse nouvelle.",
+     "proof": "Consultez les chaînes de radio et de télévision"
+    },
+    {
+     "doc": "fr-numeros-urgence",
+     "label": "Appeler sans forfait",
+     "note": "La page précise que les appels d’urgence marchent avec une carte SIM, même sans forfait.",
+     "proof": "même s’il n’y a plus de forfait"
+    }
+   ]
+  },
+  {
+   "id": "ecoute",
+   "label": "J’ai besoin de parler à quelqu’un",
+   "hint": "Détresse, violences, enfant en danger, nuit dehors",
+   "read": [
+    {
+     "doc": "fr-numeros-urgence",
+     "label": "Les numéros d’écoute et d’aide",
+     "note": "Le 3114 pour la prévention du suicide, à toute heure. Aussi le 3919, le 119 pour les enfants et le 115 pour la rue.",
+     "proof": "Des professionnels répondent 24h/24 et 7j/7"
+    }
+   ],
+   "quick": 7
+  }
+ ],
+ "limits": [
+  {
+   "text": "Pendant une alerte, n’allez pas chercher vos enfants à l’école : ils sont pris en charge sur place.",
+   "doc": "fr-tous-responsables",
+   "page": 18,
+   "proof": "N’allez pas chercher vos enfants à l’école"
+  },
+  {
+   "text": "Pendant une alerte, pas d’appel inutile : laissez les lignes aux secours. Une urgence n’est pas un appel inutile.",
+   "doc": "fr-tous-responsables",
+   "page": 17,
+   "proof": "de ne pas téléphoner inutilement"
+  },
+  {
+   "text": "Pendant une alerte, ne quittez pas votre abri sans consigne des autorités.",
+   "doc": "fr-tous-responsables",
+   "page": 18,
+   "proof": "ne quittez pas votre abri sans consigne des autorités"
+  },
+  {
+   "text": "Le 0 800 112 112 qui vous rappelle est celui des secours : répondez.",
+   "doc": "fr-numeros-urgence",
+   "proof": "Il n’y a aucun risque à répondre à cet appel"
+  },
+  {
+   "text": "Ne croyez que les annonces des pouvoirs publics, par les canaux officiels.",
+   "doc": "fr-tous-responsables",
+   "page": 17,
+   "proof": "NE PROPAGEZ PAS DE FAUSSE RUMEUR"
+  }
+ ],
+ "prepare": [
+  {
+   "doc": "fr-tous-responsables",
+   "page": 19,
+   "label": "Recopier les numéros d’urgence",
+   "note": "Une page à afficher chez soi, lisible même sans courant.",
+   "proof": "SAMU pour les urgences médicales"
+  },
+  {
+   "doc": "fr-tous-responsables",
+   "page": 10,
+   "label": "Se mettre d’accord en famille",
+   "note": "Qui aura besoin d’aide, comment rester en contact, qui peut aller voir qui.",
+   "proof": "Prenez un temps d’échange avec votre famille"
+  },
+  {
+   "doc": "fr-tous-responsables",
+   "page": 7,
+   "label": "Une radio à piles dans le kit",
+   "note": "La liste du kit commence par la radio et ses piles de rechange.",
+   "proof": "afin de suivre les consignes des autorités"
+  }
+ ],
+ "learn": [
+  {
+   "doc": "fr-numeros-urgence",
+   "label": "Tous les numéros utiles, en détail",
+   "note": "Mer, spéléologie, trains, enfants disparus, centres antipoison : la page complète.",
+   "proof": "Certains numéros sont liés à des situations d’urgence"
+  },
+  {
+   "doc": "fr-vigilance",
+   "label": "Lire la carte de vigilance",
+   "note": "Ce que veulent dire vert, jaune, orange et rouge, et qui la publie.",
+   "proof": "une échelle de quatre couleurs"
+  },
+  {
+   "doc": "fr-vigipirate-2026",
+   "page": 39,
+   "label": "Donner l’alerte pendant une attaque",
+   "note": "Ce qu’il faut dire aux forces de l’ordre : où, quoi, qui.",
+   "proof": "Ne pensez pas que d’autres ont donné l’alerte"
+  },
+  {
+   "doc": "fr-tous-responsables-facile",
+   "page": 16,
+   "label": "Les numéros, version facile à lire",
+   "note": "La même liste en phrases courtes.",
+   "proof": "Apprenez les numéros d’urgence"
+  }
+ ],
+ "related": [
+  "hurt",
+  "disaster",
+  "power"
+ ]
+}

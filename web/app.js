@@ -104,6 +104,16 @@ async function api(u, opts) {
 }
 let LIB = null;
 const libInfo = () => LIB || (LIB = api('/api/library').catch(() => { LIB = null; return {} }));   // what this library holds; a failed ask is asked again. An older server leaves out zims, pins and sources: then everything stays offered.
+// A library with no videos (the French one) opens on the guides instead of an empty Videos page, and the menu says so.
+let NO_VIDEOS = false;
+const frontName = () => NO_VIDEOS ? I18n.t("nav.guides") : I18n.t("nav.videos");
+async function noVideos() {
+  if (!NO_VIDEOS && (await libInfo()).videos === 0) {
+    NO_VIDEOS = true;
+    $$('[data-i18n="sidebar.videos"]').forEach(x => x.textContent = frontName());
+  }
+  return NO_VIDEOS;
+}
 let TOPICS = null;
 async function topics() {
   if (TOPICS) return TOPICS;
@@ -151,7 +161,7 @@ function rcard(item) {
   else if (s && s.kind === 'pdf') pv = `<span class="pv"><img loading="lazy" alt="" src="${pageImg(s.id, item.page, 360)}" onerror="this.remove()"><span class="pg">${item.page ? 'p. ' + item.page : 'PDF'}</span></span>`;
   else pv = `<span class="pv w">${ico('page')}</span>`;
   const label = item.label || item.title || (s && s.title);
-  const src = item.zim ? `<strong>${I18n.t("app.rowsub.encyclopedia")}</strong> · ${esc(item.title || '')} ${I18n.t("app.src.community_written")}` : `${s ? I18n.t("app.src.from") + esc(s.title) + '” · ' : ''}${srcText(s, item.page)}<br>${esc(s ? s.trust : '')}`;
+  const src = item.zim ? `<strong>${I18n.t("app.rowsub.encyclopedia")}</strong> · ${esc(item.title || '')} ${I18n.t("app.src.community_written")}` : `${s ? I18n.t("app.src.from") + esc(s.title) + '” · ' : ''}${srcText(s, item.page)}<br>${esc(s ? I18n.label(s.trust) : '')}`;
   return `<a class="rcard" href="${hrefFor(item)}">${pv}<span><b>${esc(label)}</b>${item.note ? `<p>${esc(item.note)}</p>` : ''}<span class="src">${src}</span></span></a>`;
 }
 function rowItem(item) {
@@ -194,11 +204,11 @@ function backButton(from, fallback = I18n.t("app.backbutton.back")) {
   else if (href.startsWith('#/ask')) label = I18n.t("app.backbutton.back_to_chat");
   else if (href.startsWith('#/saved')) label = I18n.t("common.saved");
   else if (href.startsWith('#/map')) label = I18n.t("nav.map");
-  else if (href.startsWith('#/videos')) label = I18n.t("nav.videos");
+  else if (href.startsWith('#/videos')) label = frontName();
   else if (href.startsWith('#/watch')) label = I18n.t("common.video");
   else if (href.startsWith('#/read')) label = I18n.t("app.backbutton.back_to_page");
   else if (href.startsWith('#/library') || href.startsWith('#/shelf') || href.startsWith('#/collection') || href.startsWith('#/encyclopedias') || href.startsWith('#/prepare')) label = I18n.t("nav.library");
-  else if (href === '#/' || href === '#') label = I18n.t("nav.videos");
+  else if (href === '#/' || href === '#') label = frontName();
   return `<a class="back" href="${esc(href)}" data-back>${ico('back')}<span>${esc(label)}</span></a>`;
 }
 // Links into readers carry where you came from; refresh it at click time (sections may have opened since render).
@@ -277,7 +287,9 @@ async function route() {
   try {
     if (v !== 'map') MapView.stop();
     await topics().catch(() => { });
-    if (!v) await home();
+    const guidesFirst = await noVideos() && v === 'videos' && !parts[1];
+    if (guidesFirst) document.body.className = 'home';
+    if (!v || guidesFirst) await home();
     else if (v === 't') await topicPage(parts[1], parts[2]);
     else if (v === 'ask') await Chat.page(main, parts.slice(1), q);
     else if (v === 'videos') await (parts[1] ? videoRow(parts[1], q) : videosHome());
@@ -414,7 +426,7 @@ document.addEventListener('keydown', e => {
   }
 });
 function notFound() { setTitle(I18n.t("app.notfound.not_found")); main.innerHTML = emptyState('search', I18n.t("app.notfound.that_page_isn_t_here"), I18n.t("app.notfound.the_link_may_be_from_an")) }
-const emptyState = (icon, title, text) => `<div class="empty"><span class="e-ico">${ico(icon)}</span><b>${esc(title)}</b><p>${esc(text)}</p><p class="e-act"><a class="btn plain" href="#/">${I18n.t("app.emptystate.go_to_videos")}</a></p></div>`;
+const emptyState = (icon, title, text) => `<div class="empty"><span class="e-ico">${ico(icon)}</span><b>${esc(title)}</b><p>${esc(text)}</p><p class="e-act"><a class="btn plain" href="#/">${NO_VIDEOS ? I18n.t("app.emptystate.go_to_guides") : I18n.t("app.emptystate.go_to_videos")}</a></p></div>`;
 function searchBox(id, value, placeholder, button = I18n.t("common.search")) {
   return `<form class="bigsearch" role="search" id="${id}F">${ico('search')}<label class="sr" for="${id}">${I18n.t("common.search")}</label><input id="${id}" type="search" autocomplete="off" value="${esc(value || '')}" placeholder="${esc(placeholder)}" enterkeyhint="search"><button>${button}</button></form>`;
 }
@@ -423,14 +435,15 @@ function searchBox(id, value, placeholder, button = I18n.t("common.search")) {
 async function home() {
   setTitle('');
   const tile = t => `<a class="need" href="#/t/${t.id}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><b>${esc(SHORT[t.id] || t.title)}</b><small>${esc(t.short || '')}</small></a>`;
-  const cont = await continueItems();
+  const cont = await continueItems(), skills = learnTopics();
+  const quick = nowTopics().flatMap(t => (t.choices || []).filter(c => c.quick).map(c => ({ t, c }))).sort((a, b) => a.c.quick - b.c.quick);   // situations a guide marks as urgent, one tap away
   const pins = (await libInfo()).pins !== false;
   main.innerHTML = `
   <section class="hero">
     <h1>${I18n.t("app.home.what_do_you_need")}</h1>
     <p class="lead">${I18n.t("app.home.pick_what_s_happening_search_in")}</p>
     ${searchBox('bigQ', '', innerWidth < 500 ? I18n.t("app.home.e_g_boil_water") : I18n.t("app.home.e_g_boil_water_deep_cut"))}
-    <div class="chips examples" aria-label="${I18n.t("app.home.example_searches")}">${[I18n.t("app.home.boil_water"), I18n.t("app.home.cut_won_t_stop_bleeding"), I18n.t("app.home.fridge_after_power_cut"), 'burn', I18n.t("app.home.toilet_not_working"), I18n.t("app.home.smell_gas")].map(x => `<a class="chip" href="#/search?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</div>
+    <div class="chips examples" aria-label="${I18n.t("app.home.example_searches")}">${quick.length ? quick.map(({ t, c }) => `<a class="chip" href="#/t/${t.id}/${esc(c.id)}">${esc(c.label)}</a>`).join('') : [I18n.t("app.home.boil_water"), I18n.t("app.home.cut_won_t_stop_bleeding"), I18n.t("app.home.fridge_after_power_cut"), 'burn', I18n.t("app.home.toilet_not_working"), I18n.t("app.home.smell_gas")].map(x => `<a class="chip" href="#/search?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</div>
   </section>
   ${secHead(I18n.t("app.home.need_help_now"))}
   <div class="needs">${nowTopics().map(tile).join('')}</div>
@@ -438,8 +451,8 @@ async function home() {
   <a class="banner map" href="#/map"><span class="ico">${ico('pin')}</span><span>${pins ? `<b>${I18n.t("app.home.find_help_nearby")}</b><small>${I18n.t("app.home.hospitals_pharmacies_water_taps_and_fire")}</small>` : `<b>${I18n.t("app.home.find_a_place")}</b><small>${I18n.t("app.home.main_roads_towns_and_water_on")}</small>`}</span><span class="go">${ico('right')}</span></a></div>
   ${cont.length ? secHead(I18n.t("app.home.pick_up_where_you_left_off")) + rail(cont.join('')) : ''}
   <div id="homeVideos"></div>
-  ${secHead(I18n.t("app.home.learn_a_skill"), I18n.t("app.home.step_by_step_routes_for_the"), `<a href="#/library">${I18n.t("app.home.all_skills")}</a>`)}
-  ${rail(learnTopics().map(t => `<a class="skill" href="#/t/${t.id}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><b>${esc(SHORT[t.id] || t.title)}</b><small>${esc(t.short || '')}</small><span class="steps">${(t.route || []).length} ${I18n.t("app.home.steps")}</span></a>`).join(''), 'skills')}
+  ${skills.length ? secHead(I18n.t("app.home.learn_a_skill"), I18n.t("app.home.step_by_step_routes_for_the"), `<a href="#/library">${I18n.t("app.home.all_skills")}</a>`) : ''}
+  ${skills.length ? rail(skills.map(t => `<a class="skill" href="#/t/${t.id}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><b>${esc(SHORT[t.id] || t.title)}</b><small>${esc(t.short || '')}</small><span class="steps">${(t.route || []).length} ${I18n.t("app.home.steps")}</span></a>`).join(''), 'skills') : ''}
   <a class="banner prep" href="#/prepare"><span class="ico">${ico('prep')}</span><span><b>${I18n.t("app.home.get_ready_before_it_happens")}</b><small>${I18n.t("app.home.store_water_and_food_plan_for")}</small></span><span class="go">${ico('right')}</span></a>`;
   $('#bigQF').addEventListener('submit', e => { e.preventDefault(); location.hash = '#/search?q=' + encodeURIComponent($('#bigQ').value.trim()) });
   const ex = $('.examples', main), exEnd = () => { ex.classList.toggle('at-end', ex.scrollLeft + ex.clientWidth >= ex.scrollWidth - 4); ex.classList.toggle('at-start', ex.scrollLeft < 4) };
@@ -447,7 +460,7 @@ async function home() {
   try {
     const rows = await api('/api/videos');
     const g = rows.find(r => r.id === 'guides');
-    if (g && $('#homeVideos')) { $('#homeVideos').innerHTML = secHead(I18n.t("app.home.watch_how_it_s_done"), I18n.t("app.home.videos_picked_for_the_guides"), `<a href="#/videos">${I18n.t("app.home.all_videos")}</a>`) + rail(g.items.slice(0, 14).map(v => vcard(v, { style: tcStyle(v.guide) })).join('')); wireRails($('#homeVideos')) }
+    if (g && g.count && $('#homeVideos')) { $('#homeVideos').innerHTML = secHead(I18n.t("app.home.watch_how_it_s_done"), I18n.t("app.home.videos_picked_for_the_guides"), `<a href="#/videos">${I18n.t("app.home.all_videos")}</a>`) + rail(g.items.slice(0, 14).map(v => vcard(v, { style: tcStyle(v.guide) })).join('')); wireRails($('#homeVideos')) }
   } catch { }
 }
 async function continueItems() {
@@ -487,7 +500,7 @@ async function topicPage(id, open) {
   const sec = (icon, title, items) => items && items.length ? `<details class="more"><summary>${ico(icon)}<span>${title} <span class="n">· ${items.length}</span></span></summary><div class="body"><ul class="list">${items.map(i => rowItem({ ...i, preview: true })).join('')}</ul></div></details>` : '';
   const vids = topicVideos(t);
   const related = (t.related || []).map(topicById).filter(Boolean);
-  main.innerHTML = `<div class="ghero" ${tcStyle(id)}><div class="ghero-in">${crumbs([[I18n.t("nav.videos"), '#/videos'], [learn ? I18n.t("app.home.learn_a_skill") : I18n.t("app.home.need_help_now"), learn ? '#/library' : '#/'], [SHORT[id] || t.title]])}
+  main.innerHTML = `<div class="ghero" ${tcStyle(id)}><div class="ghero-in">${crumbs([[frontName(), '#/videos'], [learn ? I18n.t("app.home.learn_a_skill") : I18n.t("app.home.need_help_now"), learn ? '#/library' : '#/'], [SHORT[id] || t.title]])}
       <div class="row1"><span class="ico">${ico(t.id)}</span><h1>${esc(t.title)}</h1></div><p class="lead">${esc(t.intro || '')}</p>
       <div class="vactions" style="margin-bottom:0">${askLink('topic:' + id, I18n.t("app.topicpage.ask_a_question_about_this"))}</div></div></div>
     <div class="gcols" ${tcStyle(id)}><div>
@@ -675,7 +688,7 @@ async function reader(id, page, from, view) {
   const d = await api('/api/doc/' + encodeURIComponent(id));
   if (d.kind === 'video') { swap('#/watch/' + encodeURIComponent(id) + (from ? '?from=' + encodeURIComponent(from) : '')); return }
   if (d.kind === 'transcript' && d.videoId) { swap('#/watch/' + encodeURIComponent(d.videoId) + (from ? '?from=' + encodeURIComponent(from) : '')); return }
-  setTitle(d.title, [d.publisher, d.year, d.trust].filter(Boolean).join(' · '));
+  setTitle(d.title, [d.publisher, d.year, I18n.label(d.trust)].filter(Boolean).join(' · '));
   const isPdf = d.kind === 'pdf', total = d.pages || 1;
   const isWeb = d.kind === 'html' && /\.x?html?$/i.test(d.path);   // a plain text file, such as a lecture transcript, reads as text in the page itself
   page = Math.min(Math.max(page || 1, 1), total);
@@ -923,6 +936,9 @@ async function zimResults(q, el, max = 8, heading = '') {
 
 /* ------------------------------------------------------------- search -- */
 const QSTOP = new Set('a an and are can do does for from get got have how i if in is it its me my need no not of on or our so that the this to was we what when where which who why will with without you your won don can t s'.split(' '));
+// French ones, folded as words.js folds them. Added only on a French screen, where "car" or "pour" would not be an English word.
+const QSTOP_FR = 'au aux avec ce ces cet cette comment dans de des du elle en est et fait faire faut il ils je la le les leur lui ma mais me mes mon ne nos notre nous ou par pas peut peux plus pour pourquoi quand que quel quelle qui quoi sa sans se ses si son sont suis sur ta te tes ton tu un une vos votre vous qu'.split(' ');
+if (I18n.french) QSTOP_FR.forEach(w => QSTOP.add(w));
 // Words are split, folded and matched by web/words.js (loaded first), so accents, Chinese and other scripts work.
 function topicMatches(q) {
   return typeof SearchWords === 'undefined' ? [] : SearchWords.rankTopics(q, TOPICS, QSTOP);
@@ -1019,14 +1035,14 @@ async function library() {
     <a class="card" href="#/ask"><span class="ico">${ico('ask')}</span><b>${I18n.t("common.chats")}</b><small>${chats ? chats + " " + I18n.t("app.library.saved_conversation") + (chats > 1 ? 's' : '') : I18n.t("app.library.ask_the_library_a_question")}</small></a>
     <a class="card" href="#/prepare"><span class="ico">${ico('prep')}</span><b>${I18n.t("app.library.prepare_your_household")}</b><small>${I18n.t("app.library.getting_ready_readings_from_every_guide")}</small></a>
   </div>
-  ${secHead(I18n.t("app.home.learn_a_skill"), I18n.t("app.library.step_by_step_routes_that_start"))}
-  <div class="needs">${learnTopics().map(t => `<a class="need" href="#/t/${t.id}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><b>${esc(SHORT[t.id] || t.title)}</b><small>${esc(t.short || '')} · ${(t.route || []).length} ${I18n.t("app.home.steps")}</small></a>`).join('')}</div>
+  ${learnTopics().length ? secHead(I18n.t("app.home.learn_a_skill"), I18n.t("app.library.step_by_step_routes_that_start"))
+  + `<div class="needs">${learnTopics().map(t => `<a class="need" href="#/t/${t.id}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><b>${esc(SHORT[t.id] || t.title)}</b><small>${esc(t.short || '')} · ${(t.route || []).length} ${I18n.t("app.home.steps")}</small></a>`).join('')}</div>` : ''}
   ${zims.length ? secHead(I18n.t("common.encyclopedias"), I18n.t("app.library.complete_offline_copies"), `<a href="#/encyclopedias">${I18n.t("app.library.search_them")}</a>`) + `<div class="cards2">${zims.map(z => `<a class="card" href="#/wiki/${z[0]}/?from=${encodeURIComponent('#/library')}"><span class="ico">${ico(z[3])}</span><b>${esc(z[1])}</b><small>${esc(z[2])}</small></a>`).join('')}</div>` : ''}
   ${secHead(I18n.t("app.library.browse_by_subject"), I18n.t("app.library.every_manual_saved_web_page_and"))}<div id="shelves"><p class="loading">${I18n.t("common.loading")}</p></div>
   <p style="margin-top:20px"><a href="#/about">${I18n.t("app.library.about_this_library_and_its_sources")}</a>${IN_WINDOW ? ` · <a href="/ui/setup.html#manage">${I18n.t("app.library.library_and_local_ai")}</a>` : ''}</p>`;
   try {
     const sh = await api('/api/shelves');
-    $('#shelves').innerHTML = sh.filter(s => s.read + s.video).map(s => `<a class="shelfrow" href="#/shelf/${s.id}"><span><b>${esc(s.title)}</b><small>${s.read ? s.read.toLocaleString(I18n.french ? 'fr-FR' : undefined) + " " + I18n.t("app.library.to_read") : ''}${s.read && s.video ? ' · ' : ''}${s.video ? s.video.toLocaleString(I18n.french ? 'fr-FR' : undefined) + " " + I18n.t("common.videos_word") : ''}</small></span>${ico('right')}</a>`).join('');
+    $('#shelves').innerHTML = sh.filter(s => s.read + s.video).map(s => `<a class="shelfrow" href="#/shelf/${s.id}"><span><b>${esc(I18n.label(s.title))}</b><small>${s.read ? s.read.toLocaleString(I18n.french ? 'fr-FR' : undefined) + " " + I18n.t("app.library.to_read") : ''}${s.read && s.video ? ' · ' : ''}${s.video ? s.video.toLocaleString(I18n.french ? 'fr-FR' : undefined) + " " + I18n.t("common.videos_word") : ''}</small></span>${ico('right')}</a>`).join('');
   } catch (e) { $('#shelves').innerHTML = errorBox(e) }
 }
 async function prepareHub() {
@@ -1040,15 +1056,16 @@ async function prepareHub() {
 async function shelfPage(id, kind, q) {
   const sh = (await api('/api/shelves')).find(s => s.id === id);
   if (!sh) return notFound();
-  setTitle(sh.title);
-  main.innerHTML = `${backButton('#/library', I18n.t("nav.library"))}${crumbs([[I18n.t("nav.library"), '#/library'], [sh.title]])}<h1>${esc(sh.title)}</h1>
+  const shelf = I18n.label(sh.title);
+  setTitle(shelf);
+  main.innerHTML = `${backButton('#/library', I18n.t("nav.library"))}${crumbs([[I18n.t("nav.library"), '#/library'], [shelf]])}<h1>${esc(shelf)}</h1>
   <div style="margin:14px 0 10px">${searchBox('shq', q, I18n.t("app.shelfpage.filter_by_title_or_publisher"), I18n.t("common.filter"))}</div>
   <div class="chips">${[['all', I18n.t("common.everything")], ['read', I18n.t("app.shelfpage.to_read")], ['video', I18n.t("nav.videos")]].map(([k, l]) => `<a class="chip ${k === kind ? 'on' : ''}" href="#/shelf/${id}?kind=${k}&q=${encodeURIComponent(q)}">${l}</a>`).join('')}</div><div id="shres"><p class="loading">${I18n.t("common.loading")}</p></div>`;
   $('#shqF').addEventListener('submit', e => { e.preventDefault(); location.hash = `#/shelf/${id}?kind=${kind}&q=` + encodeURIComponent($('#shq').value.trim()) });
   let off = 0;
   const load = async () => {
     const d = await api(`/api/shelf/${id}?kind=${kind}&q=${encodeURIComponent(q)}&offset=${off}`);
-    const html = d.collections.map(c => `<section class="collection"><h3>${esc(c.collection)}</h3><div class="small muted">${esc(c.trust)} · ${c.count} ${I18n.t("common.item_word")}${c.count > 1 ? 's' : ''}</div><ul class="list">${c.items.map(r => rowItem({ src: r })).join('')}</ul>${c.count > c.items.length ? `<a class="btn ghost" href="#/collection?name=${encodeURIComponent(c.collection)}&${fromQ()}">${I18n.t("app.videoshome.see_all")} ${c.count}</a>` : ''}</section>`).join('');
+    const html = d.collections.map(c => `<section class="collection"><h3>${esc(c.collection)}</h3><div class="small muted">${esc(I18n.label(c.trust))} · ${c.count} ${I18n.t("common.item_word")}${c.count > 1 ? 's' : ''}</div><ul class="list">${c.items.map(r => rowItem({ src: r })).join('')}</ul>${c.count > c.items.length ? `<a class="btn ghost" href="#/collection?name=${encodeURIComponent(c.collection)}&${fromQ()}">${I18n.t("app.videoshome.see_all")} ${c.count}</a>` : ''}</section>`).join('');
     if (!off) $('#shres').innerHTML = d.collections.length ? '' : `<div class="empty">${I18n.t("app.load.nothing_here_matches_try_another_word")}</div>`;
     $('#shres').insertAdjacentHTML('beforeend', html);
     $('#moreb')?.remove();
@@ -1129,13 +1146,13 @@ async function about() {
    <div class="card"><b>${I18n.t("about.coverage.title")}</b><small>${blind(st.coverage)}${I18n.t("app.about.it_also_can_t_see_pictures")}${st.vision === false ? '' : " " + I18n.t("common.and_page_images_when_it_asks_to")} ${I18n.t("app.about.and_says_when_it_finds_nothing")}${st.coverage && st.coverage.remote_videos ? ` ${st.coverage.remote_videos} ${I18n.t("app.about.videos_are_stored_on_a_remote")}` : ''}</small></div>
    ${IN_WINDOW && window.LBUpdate ? LBUpdate.card() : ''}
   </div>
-  <h2>${I18n.t("about.sources.title")}</h2><ul>
+  <h2>${I18n.t("about.sources.title")}</h2>${s.sources === 'fr-sources' ? `<p><b>${I18n.t("app.about.government_guidance")}</b> ${I18n.t("app.about.french_public_bodies")}</p>` : `<ul>
    <li><b>${I18n.t("app.about.international_health_amp_humanitarian_guidance")}</b> ${I18n.t("app.about.who_red_cross_red_crescent_msf")}</li>
    <li><b>${I18n.t("app.about.hesperian_community_health_guide")}</b> ${I18n.t("app.about.where_there_is_no_doctor_and")}</li>
    <li><b>${I18n.t("app.about.government_guidance")}</b> ${I18n.t("app.about.fema_cdc_epa_usda_noaa_national")}</li>
    <li><b>${I18n.t("app.about.university_extension_service")}</b> ${I18n.t("app.about.e_g_national_center_for_home")}</li>
    <li><b>${I18n.t("app.about.manufacturer_manual")}</b> ${I18n.t("app.about.only_for_the_exact_model_named")}</li>
-   <li><b>${I18n.t("app.about.community_written_encyclopedia")}</b> ${I18n.t("common.and_word")} <b>${I18n.t("app.about.hobbyist_video")}</b> ${I18n.t("app.about.background_check_anything_risky_against_a")}</li></ul>
+   <li><b>${I18n.t("app.about.community_written_encyclopedia")}</b> ${I18n.t("common.and_word")} <b>${I18n.t("app.about.hobbyist_video")}</b> ${I18n.t("app.about.background_check_anything_risky_against_a")}</li></ul>`}
   <h2>${I18n.t("about.limits.title")}</h2><ul>
    <li>${I18n.t("app.about.it_points_to_original_pages_the")}</li>
    <li>${I18n.t("app.about.nothing_here_replaces_trained_help_each")}</li>

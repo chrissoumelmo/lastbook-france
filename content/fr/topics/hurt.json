@@ -1,0 +1,239 @@
+{
+ "id": "hurt",
+ "mode": "now",
+ "title": "Quelqu’un est blessé ou malade",
+ "short": "Qui appeler, et quoi dire",
+ "intro": "Appelez d’abord le 15, le 18 ou le 112. Cette bibliothèque n’a pas encore de manuel de premiers secours en français.",
+ "keywords": [
+  "blessé",
+  "malade",
+  "sang",
+  "saigne",
+  "saignement",
+  "hémorragie",
+  "brûlure",
+  "malaise",
+  "inconscient",
+  "respire",
+  "étouffe",
+  "étouffement",
+  "cœur",
+  "douleur",
+  "poitrine",
+  "avc",
+  "poison",
+  "empoisonnement",
+  "intoxication",
+  "médicament",
+  "fièvre",
+  "grippe",
+  "covid",
+  "épidémie",
+  "masque",
+  "médecin",
+  "pharmacie",
+  "samu",
+  "15",
+  "suicide",
+  "suicidaire",
+  "mourir",
+  "finir",
+  "tuer",
+  "détresse",
+  "secours",
+  "hurt",
+  "injured",
+  "bleeding",
+  "burn",
+  "choking",
+  "unconscious",
+  "sick",
+  "doctor",
+  "poison",
+  "heart",
+  "first aid"
+ ],
+ "choices": [
+  {
+   "id": "grave",
+   "label": "C’est grave ou je ne suis pas sûr",
+   "hint": "Inconscient, ne respire pas bien, saigne beaucoup",
+   "read": [
+    {
+     "doc": "fr-numeros-urgence",
+     "label": "Appeler le 15, le 18 ou le 112",
+     "note": "Gratuit, à toute heure, depuis un fixe ou un portable. L’appel est localisé.",
+     "proof": "lorsqu’une intervention rapide est nécessaire"
+    },
+    {
+     "doc": "fr-all-responsible-en",
+     "page": 19,
+     "label": "In English: which number to call",
+     "note": "15 for medical emergencies, 18 for the fire service, 112 anywhere in the European Union.",
+     "proof": "for medical emergencies"
+    }
+   ]
+  },
+  {
+   "id": "medecin",
+   "label": "Il me faut un médecin, pas une ambulance",
+   "hint": "Nuit, dimanche, médecin absent",
+   "read": [
+    {
+     "doc": "fr-numeros-urgence",
+     "label": "Le 15 oriente aussi vers un soignant",
+     "note": "Le service d’accès aux soins, et où trouver la pharmacie de garde.",
+     "proof": "est un service d’orientation dans le parcours de soins"
+    }
+   ]
+  },
+  {
+   "id": "poison",
+   "label": "Produit avalé ou respiré",
+   "hint": "Produit ménager, médicament, champignon, gaz",
+   "read": [
+    {
+     "doc": "fr-numeros-urgence",
+     "label": "Les centres antipoison",
+     "note": "Des médecins et pharmaciens répondent jour et nuit. La page dit aussi quand faire le 15 à la place.",
+     "proof": "Intoxication (empoisonnement)"
+    },
+    {
+     "doc": "fr-monoxyde",
+     "label": "Si c’est un appareil de chauffage",
+     "note": "Les signes du monoxyde de carbone, et un numéro de centre antipoison.",
+     "proof": "01 45 42 59 59"
+    }
+   ]
+  },
+  {
+   "id": "toxique",
+   "label": "Exposé à un gaz ou un produit toxique",
+   "hint": "Usine, attaque, odeur, yeux qui piquent",
+   "read": [
+    {
+     "doc": "fr-vigipirate-2026",
+     "page": 43,
+     "label": "Les gestes avant les secours",
+     "note": "Une page d’images, dans l’ordre.",
+     "proof": "CES COMPORTEMENTS PEUVENT VOUS SAUVER LA VIE"
+    },
+    {
+     "doc": "fr-vigipirate-2026-en",
+     "page": 43,
+     "label": "In English: exposed to a toxic gas",
+     "note": "The same page of pictures in English.",
+     "proof": "THESE ACTIONS COULD SAVE YOUR LIFE"
+    }
+   ]
+  },
+  {
+   "id": "contagieux",
+   "label": "Une maladie qui s’attrape",
+   "hint": "Grippe, Covid, épidémie",
+   "read": [
+    {
+     "doc": "fr-tous-responsables",
+     "page": 14,
+     "label": "Mains, mouchoirs, air, masque",
+     "note": "Les gestes pour ne pas la transmettre.",
+     "proof": "lavez-vous les mains plusieurs fois par jour"
+    },
+    {
+     "doc": "fr-dicrim-clermont",
+     "page": 26,
+     "label": "Ce que la ville ferait en cas de pandémie",
+     "note": "Isolement, gestes barrières, personnes fragiles.",
+     "proof": "Lavez-vous souvent les mains"
+    }
+   ]
+  },
+  {
+   "id": "moral",
+   "label": "Quelqu’un parle d’en finir, ou va très mal",
+   "hint": "Vous, un proche, un voisin",
+   "read": [
+    {
+     "doc": "fr-numeros-urgence",
+     "label": "Le 3114, à toute heure",
+     "note": "Écoute par des professionnels, gratuite, aussi pour les proches inquiets.",
+     "proof": "Vous pouvez aussi appeler si vous êtes inquiet pour un proche"
+    }
+   ]
+  },
+  {
+   "id": "chaleur",
+   "label": "Malaise à cause de la chaleur ou du froid",
+   "hint": "Canicule, gel",
+   "goto": "shelter"
+  }
+ ],
+ "limits": [
+  {
+   "text": "La personne ne respire pas ou n’est pas consciente : appelez le 15.",
+   "doc": "fr-numeros-urgence",
+   "proof": "Si la personne ne respire pas ou n’est pas consciente"
+  },
+  {
+   "text": "Ne déplacez pas un blessé grave, sauf danger immédiat.",
+   "doc": "fr-tempete",
+   "proof": "N’essayez pas de déplacer les personnes sérieusement blessées"
+  },
+  {
+   "text": "Des signes graves peuvent venir des heures après un gaz toxique : appelez alors le 15.",
+   "doc": "fr-vigipirate-2026",
+   "page": 43,
+   "proof": "plusieurs heures après l’intoxication"
+  },
+  {
+   "text": "Après un gaz toxique, attendez les secours : ne rentrez pas chez vous, n’allez pas à l’hôpital.",
+   "doc": "fr-vigipirate-2026",
+   "page": 43,
+   "proof": "NE VOUS RENDEZ PAS À L’HÔPITAL"
+  }
+ ],
+ "prepare": [
+  {
+   "doc": "fr-tous-responsables",
+   "page": 11,
+   "label": "Apprendre les gestes qui sauvent",
+   "note": "Massage cardiaque, défibrillateur, garrot : où s’inscrire à une formation.",
+   "proof": "FORMEZ-VOUS AUX PREMIERS SECOURS"
+  },
+  {
+   "doc": "fr-tous-responsables",
+   "page": 8,
+   "label": "La trousse et les médicaments du kit",
+   "note": "Ce qu’il faut avoir chez soi avant.",
+   "proof": "UNE TROUSSE DE PREMIER SECOURS"
+  },
+  {
+   "doc": "fr-dicrim-clermont",
+   "page": 10,
+   "label": "Une trousse un peu plus fournie",
+   "note": "Pansements, désinfectant, médicaments courants.",
+   "proof": "Trousse médicale de 1er soins"
+  }
+ ],
+ "learn": [
+  {
+   "doc": "fr-tous-responsables-facile",
+   "page": 14,
+   "label": "Pourquoi se former, version facile à lire",
+   "note": "Ce que sont le massage cardiaque, le défibrillateur et le garrot.",
+   "proof": "Formez-vous aux gestes de premiers secours"
+  },
+  {
+   "doc": "fr-vigipirate-2026",
+   "page": 42,
+   "label": "Attaque avec un produit toxique",
+   "note": "Comment un produit entre dans le corps et comment limiter les lésions.",
+   "proof": "limitez l’intoxication en vous déshabillant"
+  }
+ ],
+ "related": [
+  "comms",
+  "shelter",
+  "disaster"
+ ]
+}

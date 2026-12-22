@@ -33,7 +33,7 @@ if __name__ == '__main__':  # --data must be known before the paths below are wo
 
 import engine.paths as lastbook_paths  # noqa: E402  (data folder and program folder can differ in the packaged app)
 from engine.paths import ro_uri  # noqa: E402
-from engine import saved_pages, address_search, map_mode  # noqa: E402
+from engine import saved_pages, address_search, map_mode, search_fr  # noqa: E402
 from engine.setup import api as setup_api  # noqa: E402  (the one module that may download: only when the person asks)
 HERE = lastbook_paths.DATA  # holds derived/
 APP = lastbook_paths.APP  # holds web/ and content/
@@ -107,6 +107,7 @@ def catalog():
 TRUST = [  # (pattern on publisher+collection, label shown to people, ranking weight)
     (r'World Health|WHO\b|ICRC|IFRC|Red Cross|Médecins|MSF|UNICEF|Sphere|St John Ambulance|CAWST', 'International health & humanitarian guidance', 1.5),
     (r'Hesperian|Where There Is No|Where Women|Book for Midwives|Community Guide to Environmental|Health Actions|Workers\' Guide', 'Hesperian community health guide', 1.45),
+    (r"Service Public|Gouvernement|Ministère|Préfecture|SGDSN|DILA|Santé publique France|Anses|Météo-France|Géorisques|BRGM|ASNR|Agence régionale de santé", 'Government guidance', 1.45),
     (r'FEMA|Ready\.gov|CDC|Centers for Disease|EPA|Environmental Protection|NOAA|National Weather|USDA|Food Safety|National Park|USGS|Department|Agency|U\.S\.|US Army|Army|Navy|Census|NIOSH|OSHA|NASA|FAA|Cal OES|California|County of|City of', 'Government guidance', 1.4),
     (r'National Center for Home Food Preservation|Extension|University|UC |College|Agricultural|Food Hero|UWyo', 'University / extension service', 1.35),
     (r'MIT|OpenStax|OpenCourseWare|NIST', 'Course or textbook', 1.1),
@@ -187,9 +188,25 @@ def clean_title(r):
 
 
 # ------------------------------------------------------------------ topics ----
+def french_library():
+    """Is the installed library the French one (tools/fr/build_library_fr.py)? Its guides and its search words are French."""
+    return 'fr-sources' in catalog()['by_id']
+
+
+def french():
+    """Is the person in France, going by the map or the library? A French map can also sit beside the English library."""
+    return map_mode.settings(HERE)['country'] == 'FR' or french_library()
+
+
+def guides():
+    """The folder of guides that fits the library: content/fr cites French documents, content/ the English ones."""
+    own = APP / 'content' / 'fr'
+    return own if french_library() and (own / 'topics').is_dir() else APP / 'content'
+
+
 def topics():
     out = []
-    for f in sorted((APP / 'content' / 'topics').glob('*.json')):
+    for f in sorted((guides() / 'topics').glob('*.json')):
         try:
             t = json.loads(f.read_text(encoding='utf-8'))
         except ValueError as e:
@@ -228,7 +245,7 @@ def resolve_item(i):
 def topics_resolved():
     res = []
     try:
-        gaps = json.loads((APP / 'content' / 'gaps.json').read_text(encoding='utf-8'))
+        gaps = json.loads((guides() / 'gaps.json').read_text(encoding='utf-8'))
     except (OSError, ValueError):
         gaps = {}
     zims = zim_names()
@@ -322,6 +339,8 @@ PHRASES = [  # everyday phrases -> one idea, checked before single words
 
 
 def query_groups(q):
+    if french_library():
+        return search_fr.query_groups(q, STOP)
     q = q.lower().replace('\u2019', "'")
     phrase_groups = []
     for rx, g in PHRASES:
@@ -391,11 +410,11 @@ def find(q, kind='all', limit=30):
         title = r['title'].lower()
         tb = sum(1 for g in groups if any(x in title for x in g)) / len(groups)
         s = d['score'] * w * (1 + tb)
-        if re.search(r'Spanish|español|\bkit de\b', r['title'] + r.get('notes', ''), re.I):
+        if not french_library() and re.search(r'Spanish|español|\bkit de\b', r['title'] + r.get('notes', ''), re.I):
             s *= 0.5
         if CLINICAL.search(r['title'] + ' ' + r.get('collection', '')) and not CLINICAL.search(q):
             s *= 0.6  # written for surgeons/clinicians; still found, but after general guidance
-        if re.search(r'^index$|front matter|table of contents|credits|^contents', clean_title(r), re.I):
+        if re.search(r'^index$|front matter|table of contents|credits|^contents|^sources et licences$', clean_title(r), re.I):
             s *= 0.3  # index pages match everything but rarely answer anything
         if GENERAL.search(r['title']):
             s *= 1.25

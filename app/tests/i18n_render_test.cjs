@@ -20,6 +20,7 @@ vm.runInContext(fs.readFileSync(path.join(root,'web/i18n.js'),'utf8'), context);
 context.I18n.configure(en, {}, 'en');
 const code = [
   app.split('\n').find(l=>l.startsWith('const fmtDur =')),
+  app.split('\n').filter(l=>/^(let NO_VIDEOS|const frontName) /.test(l)).join('\n'),
   between(app,'async function videoRow(', '// Video formats'),
   between(app,'function srcText(', '// A reading card'),
   between(app,'function vcard(', 'function rail('),

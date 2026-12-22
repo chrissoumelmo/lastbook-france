@@ -1,0 +1,142 @@
+{
+ "id": "water",
+ "mode": "now",
+ "title": "De l’eau à boire",
+ "short": "Réserve, coupure, eau de pluie",
+ "intro": "Combien garder, que faire en dernier recours, et l’eau qu’il ne faut pas boire. Cette bibliothèque n’a pas encore de guide pour rendre une eau potable.",
+ "keywords": [
+  "eau",
+  "boire",
+  "soif",
+  "potable",
+  "bouteille",
+  "réserve",
+  "stock",
+  "robinet",
+  "coupure",
+  "pastille",
+  "décontamination",
+  "pluie",
+  "récupérateur",
+  "water",
+  "drink",
+  "drinking",
+  "thirsty",
+  "tap",
+  "rainwater",
+  "tablets",
+  "storage"
+ ],
+ "choices": [
+  {
+   "id": "reserve",
+   "label": "Combien d’eau garder",
+   "hint": "Avant une coupure",
+   "read": [
+    {
+     "doc": "fr-tous-responsables",
+     "page": 8,
+     "label": "La réserve pour 72 heures",
+     "note": "6 litres par personne, en bouteilles, avec le calcul pour tout le foyer.",
+     "proof": "6 litres par personne en bouteille"
+    },
+    {
+     "doc": "fr-tous-responsables-facile",
+     "page": 11,
+     "label": "Un exemple pour 3 personnes",
+     "note": "Le calcul fait jusqu’au nombre de bouteilles.",
+     "proof": "vous devez avoir 18 litres d’eau"
+    },
+    {
+     "doc": "fr-all-responsible-en",
+     "page": 8,
+     "label": "In English: how much water",
+     "note": "The checklist, with a line to work out your own household’s stock.",
+     "proof": "6 litres per person in bottles"
+    }
+   ]
+  },
+  {
+   "id": "coupure",
+   "label": "Plus d’eau au robinet",
+   "hint": "Coupure, réserve presque vide",
+   "read": [
+    {
+     "doc": "fr-tous-responsables-facile",
+     "page": 11,
+     "label": "Les pastilles, en dernier recours",
+     "note": "Ce qu’elles permettent et où les acheter.",
+     "proof": "Vous pouvez acheter les pastilles de décontamination dans une pharmacie"
+    },
+    {
+     "doc": "fr-tous-responsables",
+     "page": 8,
+     "label": "La place des pastilles dans le kit",
+     "note": "La liste officielle les met en dernier recours, après l’eau en bouteille.",
+     "proof": "EN DERNIER RECOURS, PRÉVOYEZ DES PASTILLES DE DÉCONTAMINATION"
+    }
+   ]
+  },
+  {
+   "id": "pluie",
+   "label": "J’ai de l’eau de pluie",
+   "hint": "Cuve, récupérateur, gouttière",
+   "read": [
+    {
+     "doc": "fr-eau-de-pluie",
+     "label": "Ce qu’on peut en faire",
+     "note": "Laver les sols, les toilettes, arroser. Et pourquoi elle n’est pas potable.",
+     "proof": "elle peut contenir des polluants chimiques"
+    }
+   ]
+  }
+ ],
+ "limits": [
+  {
+   "text": "Ne buvez pas l’eau de pluie, et n’en faites ni cuisine ni vaisselle.",
+   "doc": "fr-eau-de-pluie",
+   "proof": "interdit de consommer l’eau de pluie"
+  },
+  {
+   "text": "Elle peut contenir des pesticides, des métaux ou de l’amiante venus des toits.",
+   "doc": "fr-eau-de-pluie",
+   "proof": "des métaux ou des fibres d’amiante provenant des toitures"
+  }
+ ],
+ "prepare": [
+  {
+   "doc": "fr-tous-responsables",
+   "page": 8,
+   "label": "Remplir la ligne « eau » de la liste",
+   "note": "La page se complète au stylo pour votre foyer.",
+   "proof": "litres de stock"
+  },
+  {
+   "doc": "fr-tous-responsables",
+   "page": 6,
+   "label": "Vérifier le kit deux fois par an",
+   "note": "Dates et piles.",
+   "proof": "Deux fois par an"
+  },
+  {
+   "doc": "fr-dicrim-clermont",
+   "page": 19,
+   "label": "Avant une tempête, faire une réserve",
+   "note": "La ville la conseille avec un éclairage de secours.",
+   "proof": "faites une réserve d’eau potable"
+  }
+ ],
+ "learn": [
+  {
+   "doc": "fr-eau-de-pluie",
+   "label": "Installer un récupérateur",
+   "note": "Règles, panneaux « eau non potable » et déclaration en mairie.",
+   "proof": "Eau non potable"
+  }
+ ],
+ "related": [
+  "food",
+  "power",
+  "shelter"
+ ]
+}
